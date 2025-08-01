@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ProShop | E-Commerce</title>
+  <style>
+    /* Reset & Base Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      background: #f4f4f4;
+      color: #333;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      background: #222;
+      color: #fff;
+      padding: 1rem;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+   .banner {
+  background: url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+  padding: 5rem 1rem;
+  text-align: center;
+  color: white;
+  position: relative;
+}
+
+
+    .banner h1 {
+      font-size: 2.5rem;
+      background: rgba(0, 0, 0, 0.5);
+      display: inline-block;
+      padding: 0.5rem 1rem;
+    }
+
+    .products {
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .product {
+      background: white;
+      padding: 1rem;
+      border-radius: 5px;
+      text-align: center;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+
+    .product img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .product button {
+      margin-top: 1rem;
+      padding: 0.5rem 1rem;
+      background: #28a745;
+      border: none;
+      color: white;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .cart {
+      padding: 2rem;
+      background: #fff;
+    }
+
+    .cart h2 {
+      margin-bottom: 1rem;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 0.5rem;
+    }
+
+    .cart-item input {
+      width: 40px;
+    }
+
+    .footer {
+      background: #222;
+      color: #fff;
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: #fff;
+      padding: 2rem;
+      width: 90%;
+      max-width: 500px;
+      position: relative;
+      border-radius: 8px;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-top: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="logo">ProShop</div>
+      <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="contact.html">contact</a>
+        <a href="About.html">about</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="banner">
+    <h1>Welcome to ProShop - Shop the Best Deals!</h1>
+  </section>
+
+  <section class="products">
+    <div class="product" data-id="1" onclick="openModal('Product 1', 'This is product 1.')">
+      <img src="https://m.media-amazon.com/images/I/31Na4uyIEyL._SX300_SY300_QL70_FMwebp_.jpg" alt="Product 1" />
+      <h3>Product 1</h3>
+      <p>$29.99</p>
+      <button onclick="addToCart(event, 1, 'Product 1', 29.99)">Add to Cart</button>
+    </div>
+    <div class="product" data-id="2" onclick="openModal('Product 2', 'This is product 2.')">
+      <img src="https://m.media-amazon.com/images/I/41T7GFyJbFL._SX300_SY300_QL70_FMwebp_.jpg" alt="Product 2" />
+      <h3>Product 2</h3>
+      <p>$49.99</p>
+      <button onclick="addToCart(event, 2, 'Product 2', 49.99)">Add to Cart</button>
+    </div>
+    <div class="product" data-id="3" onclick="openModal('Product 3', 'This is product 3.')">
+      <img src="https://m.media-amazon.com/images/I/41T7GFyJbFL._SX300_SY300_QL70_FMwebp_.jpg" alt="Product 3" />
+      <h3>Product 3</h3>
+      <p>$19.99</p>
+      <button onclick="addToCart(event, 3, 'Product 3', 19.99)">Add to Cart</button>
+    </div>
+  </section>
+
+  <section class="cart">
+    <h2>Your Shopping Cart</h2>
+    <div id="cart-items"></div>
+    <p><strong>Total: $<span id="cart-total">0.00</span></strong></p>
+  </section>
+
+  <div class="modal" id="product-modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeModal()">&times;</span>
+      <h3 id="modal-title"></h3>
+      <p id="modal-desc"></p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2025 ProShop. Follow us on
+      <a href="#" style="color:lightblue;">Facebook</a>,
+      <a href="#" style="color:lightblue;">Twitter</a>,
+      <a href="#" style="color:lightblue;">Instagram</a>
+    </p>
+    <p>Subscribe to our newsletter: <input type="email" placeholder="Enter your email" /></p>
+  </footer>
+
+  <script>
+    let cart = [];
+
+    function addToCart(event, id, name, price) {
+      event.stopPropagation();
+      const item = cart.find(p => p.id === id);
+      if (item) {
+        item.quantity++;
+      } else {
+        cart.push({ id, name, price, quantity: 1 });
+      }
+      renderCart();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(item => item.id !== id);
+      renderCart();
+    }
+
+    function updateQuantity(id, quantity) {
+      const item = cart.find(p => p.id === id);
+      if (item && quantity > 0) {
+        item.quantity = quantity;
+        renderCart();
+      }
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items');
+      container.innerHTML = '';
+      let total = 0;
+      cart.forEach(item => {
+        total += item.price * item.quantity;
+        container.innerHTML += `
+          <div class="cart-item">
+            <span>${item.name} - $${item.price}</span>
+            <input type="number" value="${item.quantity}" min="1" onchange="updateQuantity(${item.id}, this.value)">
+            <button onclick="removeFromCart(${item.id})">Remove</button>
+          </div>`;
+      });
+      document.getElementById('cart-total').textContent = total.toFixed(2);
+    }
+
+    function openModal(title, desc) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-desc').textContent = desc;
+      document.getElementById('product-modal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('product-modal').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
